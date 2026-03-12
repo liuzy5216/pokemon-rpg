@@ -1,0 +1,255 @@
+.character-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  max-width: 350px;
+  margin: 10px;
+}
+
+.character-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+.character-card.selected {
+  border-width: 3px;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.character-card.boss {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+  color: white;
+}
+
+.character-card.rival {
+  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+}
+
+.character-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.character-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+
+.avatar-text {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.character-info {
+  flex: 1;
+}
+
+.character-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+.character-card.boss .character-name {
+  color: white;
+}
+
+.character-title {
+  margin: 2px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.character-card.boss .character-title {
+  color: #ccc;
+}
+
+.character-level {
+  display: inline-block;
+  background: #3b82f6;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.character-stats {
+  margin-bottom: 15px;
+}
+
+.stat-bar {
+  margin-bottom: 12px;
+}
+
+.stat-bar label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.character-card.boss .stat-bar label {
+  color: #ccc;
+}
+
+.bar-container {
+  position: relative;
+  background: #e5e5e5;
+  height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.character-card.boss .bar-container {
+  background: #444;
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+  border-radius: 10px;
+}
+
+.bar-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.basic-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.character-card.boss .basic-stats {
+  background: #333;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-icon {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.character-card.boss .stat-value {
+  color: white;
+}
+
+.character-skills {
+  margin-top: 15px;
+}
+
+.character-skills h4 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.character-card.boss .character-skills h4 {
+  color: #ccc;
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f0f9ff;
+  border-radius: 6px;
+  border-left: 3px solid #3b82f6;
+}
+
+.character-card.boss .skill-item {
+  background: #2a2a2a;
+  border-left-color: #dc2626;
+}
+
+.skill-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+}
+
+.character-card.boss .skill-name {
+  color: white;
+}
+
+.skill-cost {
+  font-size: 11px;
+  color: #3b82f6;
+  font-weight: bold;
+}
+
+.character-card.boss .skill-cost {
+  color: #60a5fa;
+}
+
+.character-personality {
+  margin-top: 15px;
+  padding: 10px;
+  background: #fef3c7;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.character-card.boss .character-personality {
+  background: #4a4a4a;
+  color: white;
+}
+
+.character-personality p {
+  margin: 0;
+}
+
+.shop-indicator {
+  margin-top: 15px;
+  text-align: center;
+  padding: 8px;
+  background: #d1fae5;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #065f46;
+}

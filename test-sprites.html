@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精灵图测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .sprite-display {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .sprite-canvas {
+            border: 2px solid #ccc;
+            background: #f9f9f9;
+            margin: 10px;
+        }
+        .instructions {
+            background: #e8f4ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .direction-item {
+            text-align: center;
+            background: #f8f8f8;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pokemon游戏 - 占位符精灵图测试</h1>
+        
+        <div class="instructions">
+            <h3>说明</h3>
+            <p>这个页面用来测试占位符精灵图的生成。下方显示的是一个4x4的精灵图，包含主角在4个方向的行走动画。</p>
+            <p>每个方向有4帧动画，用于模拟行走效果。</p>
+        </div>
+
+        <div class="sprite-display">
+            <h3>完整精灵图 (128x128)</h3>
+            <canvas id="fullSprite" class="sprite-canvas" width="128" height="128"></canvas>
+            
+            <h3>放大版本 (256x256)</h3>
+            <canvas id="largeSprite" class="sprite-canvas" width="256" height="256"></canvas>
+        </div>
+
+        <div class="directions-grid">
+            <div class="direction-item">
+                <h4>向下 (帧0-3)</h4>
+                <p>第一行</p>
+            </div>
+            <div class="direction-item">
+                <h4>向左 (帧4-7)</h4>
+                <p>第二行</p>
+            </div>
+            <div class="direction-item">
+                <h4>向右 (帧8-11)</h4>
+                <p>第三行</p>
+            </div>
+            <div class="direction-item">
+                <h4>向上 (帧12-15)</h4>
+                <p>第四行</p>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>使用说明</h3>
+            <ul>
+                <li>将生成的精灵图保存为 <code>player-spritesheet.png</code></li>
+                <li>放置到 <code>assets/sprites/characters/player/</code> 目录</li>
+                <li>在游戏中使用这个精灵图进行开发测试</li>
+                <li>稍后可以替换为真实的Pokemon风格精灵图</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // 精灵图生成函数（与项目中的配置相同）
+        function createPlaceholderSprite(width = 128, height = 128) {
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            
+            // 绘制网格背景
+            ctx.fillStyle = '#f0f0f0';
+            ctx.fillRect(0, 0, width, height);
+            
+            // 绘制网格线
+            ctx.strokeStyle = '#ccc';
+            ctx.lineWidth = 1;
+            
+            for (let i = 0; i <= 4; i++) {
+                const x = (width / 4) * i;
+                const y = (height / 4) * i;
+                
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+            }
+            
+            // 绘制简单的角色占位符
+            const frameSize = width / 4;
+            for (let row = 0; row < 4; row++) {
+                for (let col = 0; col < 4; col++) {
+                    const x = col * frameSize;
+                    const y = row * frameSize;
+                    
+                    drawPlaceholderCharacter(ctx, x + frameSize/2, y + frameSize/2, row, col, frameSize);
+                }
+            }
+            
+            return canvas;
+        }
+
+        function drawPlaceholderCharacter(ctx, centerX, centerY, direction, frame, size) {
+            const scale = size / 32; // 缩放因子
+            
+            // 保存当前状态
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.scale(scale, scale);
+            
+            // 身体颜色
+            const colors = {
+                body: '#FFE0BD',
+                hair: '#8B4513',
+                shirt: '#4A90E2',
+                pants: '#2E8B57'
+            };
+            
+            // 头部
+            ctx.fillStyle = colors.body;
+            ctx.fillRect(-4, -12, 8, 8);
+            
+            // 头发
+            ctx.fillStyle = colors.hair;
+            ctx.fillRect(-4, -12, 8, 4);
+            
+            // 身体
+            ctx.fillStyle = colors.shirt;
+            ctx.fillRect(-4, -4, 8, 8);
+            
+            // 腿部
+            ctx.fillStyle = colors.pants;
+            const legOffset = (frame % 2 === 1) ? 1 : 0;
+            ctx.fillRect(-3, 4 + legOffset, 2, 6);
+            ctx.fillRect(1, 4 - legOffset, 2, 6);
+            
+            // 方向特定的细节
+            ctx.fillStyle = '#000';
+            switch (direction) {
+                case 0: // 向下
+                    ctx.fillRect(-2, -10, 1, 1); // 左眼
+                    ctx.fillRect(1, -10, 1, 1);  // 右眼
+                    break;
+                case 1: // 向左
+                    ctx.fillRect(-1, -10, 1, 1); // 单眼
+                    break;
+                case 2: // 向右
+                    ctx.fillRect(1, -10, 1, 1);  // 单眼
+                    break;
+                case 3: // 向上
+                    // 背面，无眼睛
+                    break;
+            }
+            
+            // 恢复状态
+            ctx.restore();
+        }
+
+        // 生成并显示精灵图
+        window.onload = function() {
+            // 生成原始大小的精灵图
+            const originalSprite = createPlaceholderSprite(128, 128);
+            const fullCanvas = document.getElementById('fullSprite');
+            const fullCtx = fullCanvas.getContext('2d');
+            fullCtx.drawImage(originalSprite, 0, 0);
+
+            // 生成放大版本
+            const largeSprite = createPlaceholderSprite(256, 256);
+            const largeCanvas = document.getElementById('largeSprite');
+            const largeCtx = largeCanvas.getContext('2d');
+            largeCtx.drawImage(largeSprite, 0, 0);
+
+            // 添加下载功能
+            fullCanvas.onclick = function() {
+                const link = document.createElement('a');
+                link.download = 'player-spritesheet.png';
+                link.href = fullCanvas.toDataURL();
+                link.click();
+            };
+
+            largeCanvas.onclick = function() {
+                const link = document.createElement('a');
+                link.download = 'player-spritesheet-large.png';
+                link.href = largeCanvas.toDataURL();
+                link.click();
+            };
+        };
+    </script>
+</body>
+</html>

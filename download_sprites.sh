@@ -1,0 +1,33 @@
+#!/bin/bash
+
+# 宝可梦精灵资源下载脚本
+# 注意：由于网站有防护，可能需要手动下载
+
+echo "==================================="
+echo "宝可梦精灵资源下载助手"
+echo "==================================="
+echo ""
+echo "由于 Spriters Resource 网站有防护措施，请手动下载以下资源："
+echo ""
+echo "1. 主角精灵（必需）"
+echo "   URL: https://www.spriters-resource.com/ds_dsi/pokemonheartgoldsoulsilver/asset/26794/"
+echo "   保存到: assets/sprites/characters/player/"
+echo ""
+echo "2. 其他页面的精灵资源:"
+echo "   - 在网站上使用翻页功能查看更多精灵"
+echo "   - 下载 NPC、宝可梦等精灵图"
+echo ""
+echo "3. 下载步骤："
+echo "   a. 打开上述 URL"
+echo "   b. 点击 'Download this Sheet' 按钮"
+echo "   c. 将下载的 PNG 文件放到对应目录"
+echo ""
+echo "4. 文件组织建议："
+echo "   assets/sprites/characters/"
+echo "   ├── player/       # 主角精灵"
+echo "   │   ├── player_male.png"
+echo "   │   └── player_female.png"
+echo "   ├── npcs/         # NPC 精灵"
+echo "   └── pokemon/      # 宝可梦精灵"
+echo ""
+echo "目录已创建完成，等待您手动下载精灵图！"

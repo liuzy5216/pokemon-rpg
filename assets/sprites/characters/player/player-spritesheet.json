@@ -1,0 +1,70 @@
+{
+  "name": "Player Character Spritesheet",
+  "description": "主角行走动画精灵图",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "directions": {
+    "down": {
+      "startFrame": 0,
+      "frameCount": 4,
+      "description": "向下行走动画"
+    },
+    "left": {
+      "startFrame": 4,
+      "frameCount": 4,
+      "description": "向左行走动画"
+    },
+    "right": {
+      "startFrame": 8,
+      "frameCount": 4,
+      "description": "向右行走动画"
+    },
+    "up": {
+      "startFrame": 12,
+      "frameCount": 4,
+      "description": "向上行走动画"
+    }
+  },
+  "animations": {
+    "walk_down": {
+      "frames": [0, 1, 2, 3],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    "walk_left": {
+      "frames": [4, 5, 6, 7],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    "walk_right": {
+      "frames": [8, 9, 10, 11],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    "walk_up": {
+      "frames": [12, 13, 14, 15],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    "idle_down": {
+      "frames": [1],
+      "frameRate": 1,
+      "repeat": -1
+    },
+    "idle_left": {
+      "frames": [5],
+      "frameRate": 1,
+      "repeat": -1
+    },
+    "idle_right": {
+      "frames": [9],
+      "frameRate": 1,
+      "repeat": -1
+    },
+    "idle_up": {
+      "frames": [13],
+      "frameRate": 1,
+      "repeat": -1
+    }
+  }
+}
